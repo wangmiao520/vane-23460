@@ -1,0 +1,47 @@
+Windows 11 x64 | Blender 4.4.0 | Python 3.12
+Vane.blend opened from a separate directory as Field.blend on the same computer.
+Source bytes were compared. SHA-256 da08ba84bd54f822b41acc9dc1841ab31f975fe9adadf0c6ec1f8e5bc87caca7
+Numeric output lines only. Absolute directories, load banners and render progress are omitted.
+POSE is angle, palm XYZ and displacement from rest, all distances in mm.
+RED is phase and XYZ in mm from the rotor pivot. DIAL is m/s and signed degrees from vertical.
+PLATE is camera, device, sample budget, scale percent, speed, phase, right blink, smile, arm and head angles.
+
+blender --background --factory-startup --disable-autoexec Field.blend --threads 3 --python-exit-code 1 --python validation/verify.py -- --export results.json
+STRUCTURE {"armature_bones": 20, "bindings": 14, "cameras": 7, "collections": 13, "constraints": 1, "curves_with_fonts": 310, "drivers": 36, "lights": 8, "materials": 42, "meshes": 540, "modifiers": {"BEVEL": 295, "SHRINKWRAP": 2, "SOLIDIFY": 1, "SUBSURF": 108, "WEIGHTED_NORMAL": 295}, "objects": 908, "polygons": 128993, "shape_targets": 8, "vertices": 130244}
+EXTERNAL 0 image files 0 linked libraries 0 font files
+PHASE 361 1083 max_mm 0.0000644 max_degrees 0.0000315
+RED 28 49.29449 -92.7095 0.0
+RED 148 55.64154 89.04504 0.0
+RED 268 -104.93602 3.66443 0.0
+DIAL 0.0 -135.0001
+DIAL 6.0 -67.5002
+DIAL 12.0 0.0
+DIAL 17.0 56.25
+DIAL 24.0 135.0001
+POSE -16 314.57425 -382.50671 1020.84637 97.429877
+POSE 0 312.0 -367.0 1116.99988 0.0
+POSE 10 308.21091 -344.17538 1173.4574 61.014521
+POSE 16 305.18512 -325.94827 1205.09595 97.429997
+EXPRESSION 36 combinations {'Smile': 2, 'Close.R': 3, 'Close.L': 3}
+PASS 361 phases 97 speeds 33 poses 36 expressions 1 head turn
+
+python -B validation/compare.py
+INDEX 28 49.295 -92.709
+INDEX 148 55.642 89.045
+INDEX 268 -104.936 3.664
+MATCH [148]
+WIND [(17, 56.25)]
+ARM 9 1168.004 54.926
+ARM 10 1173.457 61.014
+ERROR cup_mm 0.0000666 dial_deg 0.0002390 grip_mm 0.0002969
+PASS 1083 cup centers 97 needle angles 33 grip heights and displacements
+
+blender --background --factory-startup --disable-autoexec Field.blend --threads 2 --python-exit-code 1 --python validation/render.py -- . --preview
+PLATE 01 CPU 4 15 6 28 0 0 0 0
+
+blender --background --factory-startup --disable-autoexec Field.blend --threads 3 --python-exit-code 1 --python validation/render.py -- . --optix
+PLATE 01 GPU 96 100 6 28 0 0 0 0
+PLATE 02 GPU 96 100 6 28 1 0.8 0 0
+PLATE 03 GPU 96 100 17 77 0 0 10 14
+PLATE 04 GPU 96 100 6 28 0 0 0 0
+PLATE 05 GPU 96 100 17 80 0 0 0 0
